@@ -21,8 +21,9 @@ Nhánh này chỉ đóng gói tác vụ intent SLM. Không chứa detector, ản
 ## Checkpoint
 
 - `intent/pretrained/massive_encoder_best.pt`: checkpoint encoder MASSIVE dùng để khởi tạo fine-tune V4.
-- `intent/intent_slm_qa_v4/task_finetune/best.pt`: checkpoint task V4 tốt nhất, FP32, dùng inference.
+- `intent/intent_slm_qa_v4/task_finetune/best_v2_compatible.pt`: checkpoint FP32 tương thích giao diện V2, dùng cho inference/ESP32.
 - `intent/intent_slm_qa_v4/task_finetune/last.pt`: checkpoint task V4 cuối cùng, FP32, có trạng thái để tiếp tục train.
+- `best.pt` là checkpoint hẹp nội bộ để tạo bản tương thích; không giữ trong nhánh deploy.
 
 Checkpoint `.pt` và parquet được commit trực tiếp trong nhánh. Notebook `train_intent_massive_pretrain.ipynb` chạy bước MASSIVE trước; notebook `train_intent_slm_qa_v4.ipynb` dùng encoder đó để fine-tune intent V4. Hai notebook tham chiếu pipeline intent; nhánh này không chứa notebook/code/checkpoint detector hoặc các notebook train intent cũ.
 
