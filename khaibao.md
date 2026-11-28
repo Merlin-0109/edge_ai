@@ -36,3 +36,10 @@ Fine-tune V4 khởi tạo từ encoder MASSIVE. `last.pt` dùng để resume; `b
 | Firmware | `edge-ai-firmware` | tham chiếu đúng detector `r10` và intent `last_v2_compatible.pt` ở trên |
 
 Notebook `train_intent_massive_pretrain.ipynb` chạy bước MASSIVE trước; `train_intent_slm_qa_v4.ipynb` fine-tune trên dữ liệu intent. Checkpoint và parquet được commit trực tiếp trong nhánh. Nhánh này không chứa checkpoint hay notebook huấn luyện detector.
+
+## Luật intent bổ sung trong firmware
+
+- Trước khi gọi model, firmware chuẩn hóa teencode và viết tắt bằng bảng `TEEN` trong `rules.py` (`rewrite`).
+- Sau khi model dự đoán, firmware có thể ép `OUT_OF_SCOPE` cho câu hỏi thuộc tính của vật thể hoặc câu hỏi về vật ngoài 7 lớp khi không nhắc lớp được hỗ trợ (`oos_rule`). Luật này không tự biến câu hỏi ngoài phạm vi thành câu hỏi trong phạm vi.
+- `export_intent_rules.py` xuất các bảng luật sang header C cho firmware; `check_intent_rules.py` đối chiếu kết quả luật Python với firmware C trên câu gốc và biến thể teencode.
+- Đây là luật chuẩn hóa/guardrail của firmware ở thời điểm inference, tách biệt với checkpoint SLM và dữ liệu train.
